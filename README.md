@@ -19,8 +19,13 @@ Drive your **real, authenticated Chromium browsers** (Google Chrome, Brave, Micr
 ## Installation (60 Seconds)
 
 ### 1. Install the Antigravity Plugin
-Clone this repository directly into your Antigravity plugins directory:
 
+**Via Antigravity CLI (recommended):**
+```bash
+agy plugin install https://github.com/sxqib/antigravity-in-chrome
+```
+
+**Or manually via Git:**
 ```bash
 git clone https://github.com/sxqib/antigravity-in-chrome.git ~/.gemini/config/plugins/antigravity-in-chrome
 ```

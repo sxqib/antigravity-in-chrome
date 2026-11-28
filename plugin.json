@@ -1,18 +1,29 @@
 {
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "antigravity-in-chrome",
   "displayName": "Antigravity in Chrome",
   "version": "1.0.0",
-  "description": "Control your real Chrome, Brave, Edge, or Arc browser profiles from Antigravity with accessibility refs, animated AI cursor, multi-profile switching, tab management, GIF recording, workflow shortcuts, and granular permissions.",
+  "description": "Control your real Chrome, Brave, Edge, or Arc profiles with 23 MCP tools, an animated AI cursor, multi-tab control, GIF demos, and shortcuts.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Inspect my open Chrome tabs, check for console errors and failed network requests, and summarize what is broken",
+    "Open my local web app in Chrome, test the main user flow, and record an animated GIF demo",
+    "List my saved Chrome workflow shortcuts and run one on the active tab"
+  ],
   "author": {
     "name": "sxqib",
     "url": "https://github.com/sxqib"
   },
   "homepage": "https://github.com/sxqib/antigravity-in-chrome",
   "repository": "https://github.com/sxqib/antigravity-in-chrome",
-  "logo": "assets/logo.svg",
-  "suggestedPrompts": [
-    "Inspect my open Chrome tabs, check for console errors and failed network requests, and summarize what is broken",
-    "Open my local web app in Chrome, test the main user flow, and record an animated GIF demo",
-    "List my saved Chrome workflow shortcuts and run one on the active tab"
+  "license": "MIT",
+  "keywords": [
+    "chrome",
+    "browser",
+    "automation",
+    "mcp",
+    "devtools",
+    "qa",
+    "workflows"
   ]
 }
