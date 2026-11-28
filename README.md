@@ -165,3 +165,8 @@ npm test
 ## License
 
 [MIT](LICENSE)
+
+---
+
+<sub>Independent, community-built open-source project. Not affiliated with, sponsored by, or officially endorsed by Google.</sub>
+
