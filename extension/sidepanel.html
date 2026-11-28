@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Antigravity</title>
+  <link rel="stylesheet" href="sidepanel.css" />
+</head>
+<body data-theme="terracotta" data-scheme="dark">
+  <div class="shell">
+    <!-- Quiet Header -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none">
+            <path d="M12 3.5L19.5 19.5H16.2L12 10.4L7.8 19.5H4.5L12 3.5Z" fill="currentColor"/>
+            <circle cx="12" cy="17.8" r="1.9" fill="var(--accent)"/>
+          </svg>
+        </div>
+        <span class="brand-name">Antigravity</span>
+        <span class="conn-indicator" id="connPill">
+          <span id="connDot" class="conn-dot disconnected"></span>
+          <span id="connLabel">Offline</span>
+        </span>
+      </div>
+
+      <div class="topbar-actions">
+        <button id="btnStop" class="stop-pill hidden" title="Stop (Alt+Shift+S)">Stop</button>
+        <button id="btnOpenSettings" class="icon-btn" title="Settings" aria-label="Settings">
+          <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="8" cy="8" r="2.2"/>
+            <path d="M13.2 8a5.2 5.2 0 0 0-.08-.9l1.38-1.08-1.3-2.25-1.64.66a5.2 5.2 0 0 0-1.56-.9L9.75 1.8h-2.6l-.25 1.73a5.2 5.2 0 0 0-1.56.9l-1.64-.66-1.3 2.25L3.78 7.1a5.2 5.2 0 0 0 0 1.8L2.4 9.98l1.3 2.25 1.64-.66a5.2 5.2 0 0 0 1.56.9l.25 1.73h2.6l.25-1.73a5.2 5.2 0 0 0 1.56-.9l1.64.66 1.3-2.25-1.38-1.08c.05-.3.08-.6.08-.9Z"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- 3-Tab Navigation -->
+    <div class="nav-wrap">
+      <nav class="segmented" role="tablist">
+        <button class="seg-btn active" data-tab="activity">Activity</button>
+        <button class="seg-btn" data-tab="tabs">Tabs <span id="tabCountBadge" class="seg-count">0</span></button>
+        <button class="seg-btn" data-tab="workflows">Shortcuts</button>
+      </nav>
+    </div>
+
+    <!-- Main Canvas -->
+    <main class="canvas">
+      <!-- ACTIVITY -->
+      <section id="tab-activity" class="panel active">
+        <!-- Working Banner (visible only while active) -->
+        <div id="workingCard" class="working-strip hidden">
+          <div class="working-hairline"></div>
+          <div class="working-inner">
+            <span class="working-spinner" aria-hidden="true"></span>
+            <div class="working-copy">
+              <div id="workingTitle" class="working-title">Working</div>
+              <div id="workingSub" class="working-sub">Controlling active tab</div>
+            </div>
+            <button id="btnPause" class="btn-ghost sm">Pause</button>
+          </div>
+        </div>
+
+        <!-- Disconnected Notice (visible only when offline) -->
+        <div id="connBanner" class="notice hidden">
+          <div class="notice-row">
+            <div>
+              <div class="notice-title">Not connected</div>
+              <div id="connBannerText" class="notice-body">Waiting for Antigravity…</div>
+            </div>
+            <button id="btnReconnect" class="btn-subtle sm">Reconnect</button>
+          </div>
+        </div>
+
+        <!-- Approval Prompt (visible only when needed) -->
+        <div id="approvalContainer"></div>
+
+        <!-- Active Plan (visible only when agent sets a plan) -->
+        <div id="planCard" class="section-block hidden">
+          <div class="section-head">
+            <span class="section-label">Plan</span>
+            <div id="planDomains" class="tag-row"></div>
+          </div>
+          <ol id="planSteps" class="plan-list"></ol>
+        </div>
+
+        <!-- GIF Capture Bar (visible only while recording / has frames) -->
+        <div id="gifBar" class="gif-strip hidden">
+          <div class="gif-left">
+            <span id="gifRecDot" class="rec-dot"></span>
+            <span><span id="gifFrameCount" class="mono">0</span> frames</span>
+          </div>
+          <div class="btn-group">
+            <button id="btnExportGif" class="btn-primary sm">Export GIF</button>
+            <button id="btnClearGif" class="btn-ghost sm">Clear</button>
+          </div>
+        </div>
+
+        <!-- Activity Timeline -->
+        <div class="section-block">
+          <div id="activityHeader" class="section-head hidden">
+            <span class="section-label">Recent</span>
+            <button id="btnClearActivity" class="btn-ghost sm">Clear</button>
+          </div>
+          <div id="activityFeed" class="timeline"></div>
+        </div>
+      </section>
+
+      <!-- TABS -->
+      <section id="tab-tabs" class="panel">
+        <div class="tabs-toolbar">
+          <div class="search-field">
+            <svg class="search-icon" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+              <circle cx="7" cy="7" r="4.5"/>
+              <path d="M10.5 10.5L14 14"/>
+            </svg>
+            <input id="inputTabSearch" type="text" placeholder="Search tabs…" autocomplete="off" />
+          </div>
+          <button id="btnNewTab" class="btn-subtle sm" title="New tab">
+            <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M8 3.5v9M3.5 8h9"/></svg>
+          </button>
+        </div>
+
+        <!-- Managed Group (shown only when it has tabs) -->
+        <div id="managedGroupSection" class="section-block hidden">
+          <div class="section-head">
+            <span class="section-label">Antigravity group</span>
+            <button id="btnCloseGroup" class="btn-ghost sm danger-text">Close group</button>
+          </div>
+          <div id="managedTabsList" class="tab-rows"></div>
+        </div>
+
+        <!-- All Open Tabs -->
+        <div class="section-block">
+          <div id="allTabsList" class="tab-rows"></div>
+        </div>
+      </section>
+
+      <!-- SHORTCUTS -->
+      <section id="tab-workflows" class="panel">
+        <div class="section-head">
+          <span class="section-label">Saved shortcuts</span>
+          <button id="btnToggleRecord" class="btn-primary sm">Record</button>
+        </div>
+
+        <div id="recordedStepsBox" class="captured-box hidden">
+          <div class="captured-head">Captured (<span id="recStepCount" class="mono">0</span>)</div>
+          <ol id="recStepsList" class="captured-list"></ol>
+        </div>
+
+        <div id="saveShortcutForm" class="stack hidden">
+          <input id="inputShortcutName" type="text" placeholder="/shortcut-name" />
+          <input id="inputShortcutDesc" type="text" placeholder="Description (optional)" />
+          <div class="row-between">
+            <label for="selectSchedule" class="field-label">Repeat</label>
+            <select id="selectSchedule" class="select-compact">
+              <option value="0">Manual</option>
+              <option value="60">Hourly</option>
+              <option value="1440">Daily</option>
+              <option value="10080">Weekly</option>
+            </select>
+          </div>
+          <button id="btnSaveShortcut" class="btn-primary full">Save shortcut</button>
+        </div>
+
+        <div id="shortcutsList" class="shortcut-rows"></div>
+      </section>
+    </main>
+
+    <!-- Slide-Over Settings Drawer -->
+    <div id="settingsBackdrop" class="drawer-backdrop hidden"></div>
+    <aside id="settingsDrawer" class="drawer hidden" aria-label="Settings">
+      <div class="drawer-head">
+        <span class="drawer-title">Settings</span>
+        <button id="btnCloseSettings" class="icon-btn" aria-label="Close">
+          <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+            <path d="M4 4l8 8M12 4l-8 8"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="drawer-body">
+        <!-- Core Everyday Settings -->
+        <div class="field-group">
+          <label class="field-label" for="inputProfileName">Profile label</label>
+          <input id="inputProfileName" type="text" placeholder="e.g. Personal, Work, Brave" />
+        </div>
+
+        <div class="field-group">
+          <span class="field-label">Permission mode</span>
+          <div class="mode-grid" id="permissionModeGrid">
+            <button class="mode-option" data-mode="autonomous">
+              <span class="mode-title">Autonomous</span>
+              <span class="mode-copy">Act freely</span>
+            </button>
+            <button class="mode-option" data-mode="smart">
+              <span class="mode-title">Smart</span>
+              <span class="mode-copy">Prompt on JS &amp; pay</span>
+            </button>
+            <button class="mode-option" data-mode="ask">
+              <span class="mode-title">Ask first</span>
+              <span class="mode-copy">Confirm actions</span>
+            </button>
+            <button class="mode-option" data-mode="plan">
+              <span class="mode-title">Read only</span>
+              <span class="mode-copy">Inspect only</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <span class="field-label">Appearance</span>
+          <div class="split-2">
+            <select id="selectScheme">
+              <option value="dark">Dark</option>
+              <option value="light">Light</option>
+            </select>
+            <select id="selectTheme">
+              <option value="terracotta">Terracotta</option>
+              <option value="cobalt">Cobalt</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Everything Technical Tucked Neatly Away -->
+        <details class="advanced-box">
+          <summary>Advanced</summary>
+          <div class="advanced-body">
+            <label class="switch-row">
+              <span>Confirm payment &amp; banking sites</span>
+              <input id="chkSensitive" type="checkbox" class="toggle" />
+            </label>
+
+            <div class="field-group">
+              <span class="field-label">Blocked domains</span>
+              <div class="inline-form">
+                <input id="inputBlockDomain" type="text" placeholder="domain.com" />
+                <button id="btnAddBlock" class="btn-subtle sm">Block</button>
+              </div>
+              <div id="blocklistChips" class="chip-wrap"></div>
+            </div>
+
+            <div class="field-group">
+              <span class="field-label">Trusted allowlist</span>
+              <div class="inline-form">
+                <input id="inputAllowDomain" type="text" placeholder="localhost" />
+                <button id="btnAddAllow" class="btn-subtle sm">Add</button>
+              </div>
+              <div id="allowlistChips" class="chip-wrap"></div>
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="field-group">
+              <label class="field-label" for="selectTransport">Transport</label>
+              <select id="selectTransport">
+                <option value="websocket">Local WebSocket</option>
+                <option value="native">Native Messaging</option>
+              </select>
+            </div>
+
+            <div class="split-2">
+              <div class="field-group">
+                <label class="field-label" for="inputWsPort">Port</label>
+                <input id="inputWsPort" type="number" min="1024" max="65535" value="17392" />
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="inputAuthToken">Token</label>
+                <input id="inputAuthToken" type="password" placeholder="Optional" />
+              </div>
+            </div>
+
+            <label class="switch-row">
+              <span>Chrome Debugger (CDP)</span>
+              <input id="chkUseCdp" type="checkbox" class="toggle" />
+            </label>
+
+            <button id="btnPreviewCursor" class="btn-ghost sm" style="align-self:flex-start;padding-left:0">
+              Preview cursor overlay
+            </button>
+          </div>
+        </details>
+      </div>
+    </aside>
+  </div>
+
+  <script src="sidepanel.js"></script>
+</body>
+</html>

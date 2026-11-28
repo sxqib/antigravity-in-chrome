@@ -1,0 +1,29 @@
+{
+  "name": "antigravity-in-chrome",
+  "version": "1.0.0",
+  "description": "Browser automation Chrome extension, multi-profile WebSocket/Native-Messaging bridge hub, and 23-tool MCP server plugin for Google Antigravity.",
+  "type": "module",
+  "license": "MIT",
+  "author": "sxqib (https://github.com/sxqib)",
+  "homepage": "https://github.com/sxqib/antigravity-in-chrome",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/sxqib/antigravity-in-chrome.git"
+  },
+  "keywords": [
+    "antigravity",
+    "mcp",
+    "chrome-extension",
+    "browser-automation",
+    "ai-agent"
+  ],
+  "scripts": {
+    "start": "node mcp-server/index.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "icons": "node scripts/generate-icons.mjs",
+    "install-native-host": "node native-host/install-native-host.mjs"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
