@@ -28,6 +28,7 @@ const DEFAULT_SETTINGS = {
   theme: 'antigravity', // 'antigravity' | 'graphite'
   colorScheme: 'dark', // 'dark' | 'light'
   useDebuggerCdp: true,
+  autoGroupTabs: true,
   tabGroupColor: 'blue',
 };
 
@@ -517,19 +518,40 @@ function summarizeArgs(tool, args = {}) {
   return args.tabId ? `tab ${args.tabId}` : '';
 }
 
+// Track newly opened child tabs so the agent is informed immediately
+const recentChildTabs = [];
+
 // -----------------------------------------------------------------------------
-// Tab Group Manager
+// Tab Group Manager (auto-reuses existing "Antigravity" group, adopts active & child tabs)
 // -----------------------------------------------------------------------------
-async function validateManagedGroup() {
-  if (managedGroupId === null) return null;
-  try {
-    await chrome.tabGroups.get(managedGroupId);
-    return managedGroupId;
-  } catch {
-    managedGroupId = null;
-    await chrome.storage.local.remove('ag_group_id');
-    return null;
+async function validateManagedGroup(preferredWindowId = null) {
+  if (managedGroupId !== null) {
+    try {
+      const grp = await chrome.tabGroups.get(managedGroupId);
+      if (!preferredWindowId || grp.windowId === preferredWindowId) {
+        return managedGroupId;
+      }
+    } catch {
+      managedGroupId = null;
+      await chrome.storage.local.remove('ag_group_id');
+    }
   }
+
+  // Re-attach to an existing "Antigravity" tab group instead of creating duplicate groups
+  try {
+    const query = preferredWindowId
+      ? { title: 'Antigravity', windowId: preferredWindowId }
+      : { title: 'Antigravity' };
+    const existing = await chrome.tabGroups.query(query);
+    if (existing && existing.length > 0) {
+      managedGroupId = existing[0].id;
+      await chrome.storage.local.set({ ag_group_id: managedGroupId });
+      return managedGroupId;
+    }
+  } catch {
+    // ignore
+  }
+  return null;
 }
 
 async function getManagedTabs() {
@@ -568,12 +590,25 @@ async function createTabInExistingWindow(url = 'about:blank') {
 }
 
 async function addTabToManagedGroup(tabId) {
-  const validId = await validateManagedGroup();
+  let tab;
+  try {
+    tab = await chrome.tabs.get(tabId);
+  } catch {
+    return null;
+  }
+  // Pinned tabs cannot be grouped in Chrome
+  if (tab.pinned) return managedGroupId;
+
+  const validId = await validateManagedGroup(tab.windowId);
   let groupId;
   if (validId !== null) {
+    if (tab.groupId === validId) return validId;
     groupId = await chrome.tabs.group({ groupId: validId, tabIds: [tabId] });
   } else {
-    groupId = await chrome.tabs.group({ tabIds: [tabId] });
+    groupId = await chrome.tabs.group({
+      createProperties: { windowId: tab.windowId },
+      tabIds: [tabId],
+    });
     await chrome.tabGroups.update(groupId, {
       title: 'Antigravity',
       color: settings.theme === 'graphite' ? 'grey' : settings.tabGroupColor || 'blue',
@@ -584,6 +619,15 @@ async function addTabToManagedGroup(tabId) {
   await chrome.storage.local.set({ ag_group_id: groupId });
   broadcastState();
   return groupId;
+}
+
+async function ensureTabGroupedIfEnabled(tab) {
+  if (settings.autoGroupTabs === false || !tab || tab.pinned) return;
+  try {
+    await addTabToManagedGroup(tab.id);
+  } catch {
+    // Ignore on non-normal windows (popups, devtools)
+  }
 }
 
 async function closeManagedGroup() {
@@ -1409,6 +1453,9 @@ async function executeTool(toolName, args = {}, activityId = null) {
     if (!raceCheck.ok) throw new Error(raceCheck.reason);
   }
 
+  // Automatically add controlled tab into the "Antigravity" Chrome Tab Group
+  await ensureTabGroupedIfEnabled(tab);
+
   // Show persistent glowing working indicator + AI cursor (non-blocking for speed!)
   const actionSubtitle = humanizeToolAction(toolName, args);
   setTabWorking(tab.id, {
@@ -1418,7 +1465,11 @@ async function executeTool(toolName, args = {}, activityId = null) {
   });
 
   try {
-    return await dispatchPageTool(tab, toolName, args);
+    const res = await dispatchPageTool(tab, toolName, args);
+    if (recentChildTabs.length > 0 && res && typeof res === 'object') {
+      res.newlyOpenedTabsInGroup = recentChildTabs.splice(0, recentChildTabs.length);
+    }
+    return res;
   } finally {
     if (!agentStopped) {
       markTabThinking(tab.id);
@@ -2245,8 +2296,28 @@ chrome.webNavigation.onCommitted.addListener((details) => {
   }
 });
 
-// Keep Side Panel tab list live & re-apply working overlay across navigations
-chrome.tabs.onCreated.addListener(() => broadcastState());
+// Keep Side Panel tab list live, adopt child tabs opened from the Antigravity group,
+// and re-apply working overlay across navigations
+chrome.tabs.onCreated.addListener(async (newTab) => {
+  if (settings.autoGroupTabs !== false && newTab.openerTabId) {
+    try {
+      const opener = await chrome.tabs.get(newTab.openerTabId);
+      const validGroup = await validateManagedGroup(opener.windowId);
+      if (validGroup !== null && opener.groupId === validGroup) {
+        await addTabToManagedGroup(newTab.id);
+        recentChildTabs.push({
+          tabId: newTab.id,
+          url: newTab.pendingUrl || newTab.url || '',
+          openerTabId: newTab.openerTabId,
+        });
+        if (recentChildTabs.length > 10) recentChildTabs.shift();
+      }
+    } catch {
+      // ignore
+    }
+  }
+  broadcastState();
+});
 chrome.tabs.onActivated.addListener(() => broadcastState());
 chrome.tabs.onUpdated.addListener((tabId, info) => {
   if (info.status === 'complete' || info.title) {

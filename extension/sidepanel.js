@@ -435,6 +435,7 @@ function renderSettings(s) {
   $('selectTheme').value = s.theme === 'graphite' ? 'graphite' : 'antigravity';
   $('selectTransport').value = s.transport || 'websocket';
   $('chkSensitive').checked = s.protectSensitiveDomains !== false;
+  $('chkAutoGroup').checked = s.autoGroupTabs !== false;
   $('chkUseCdp').checked = s.useDebuggerCdp !== false;
 
   renderDomainChips('allowlistChips', s.allowlist || [], 'allowlist');
@@ -509,6 +510,9 @@ $('selectTheme').addEventListener('change', (e) => saveSettingPatch({ theme: e.t
 $('selectTransport').addEventListener('change', (e) => saveSettingPatch({ transport: e.target.value }));
 $('chkSensitive').addEventListener('change', (e) =>
   saveSettingPatch({ protectSensitiveDomains: e.target.checked })
+);
+$('chkAutoGroup').addEventListener('change', (e) =>
+  saveSettingPatch({ autoGroupTabs: e.target.checked })
 );
 $('chkUseCdp').addEventListener('change', (e) =>
   saveSettingPatch({ useDebuggerCdp: e.target.checked })
