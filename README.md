@@ -3,11 +3,11 @@
 [![Release](https://img.shields.io/github/v/release/sxqib/antigravity-in-chrome?style=flat-square&color=3186FF)](https://github.com/sxqib/antigravity-in-chrome/releases)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](LICENSE)
 [![Node.js >= 20](https://img.shields.io/badge/node-%3E%3D20-30a46c?style=flat-square)](package.json)
-[![MCP Tools: 23](https://img.shields.io/badge/MCP%20tools-23-181715?style=flat-square)](#included-mcp-tools-23)
+[![MCP Tools: 25](https://img.shields.io/badge/MCP%20tools-25-181715?style=flat-square)](#included-mcp-tools-25)
 
 **Use Google Antigravity directly in your real Chrome, Brave, Edge, or Arc browser.**
 
-**Antigravity in Chrome** is a zero-dependency **Antigravity Chrome extension**, multi-profile WebSocket/Native-Messaging bridge, and **23-tool MCP server plugin** for real-browser AI automation (**Antigravity browser use**). Drive your already-logged-in browser tabs with an animated on-page AI cursor, accessibility-tree element refs, batch form filling, live console/network debugging, workflow `/shortcuts`, animated GIF89a demos, and granular safety guardrails — without launching a separate headless browser or `--remote-debugging-port`.
+**Antigravity in Chrome** is a zero-dependency **Antigravity Chrome extension**, multi-profile WebSocket/Native-Messaging bridge, and **25-tool MCP server plugin** for real-browser AI automation (**Antigravity browser use**). Drive your already-logged-in browser tabs with predictive `browser_batch` execution, an animated on-page AI cursor, accessibility-tree element refs, batch form filling, live console/network debugging, workflow `/shortcuts`, animated GIF89a demos, and granular safety guardrails — without launching a separate headless browser or `--remote-debugging-port`.
 
 ---
 
@@ -15,8 +15,9 @@
 
 - **Real Browser Sessions:** Runs directly inside your active Chrome, Brave, Microsoft Edge, Arc, Vivaldi, or Opera profiles — preserving your existing logins, cookies, and open tabs.
 - **Multi-Browser & Multi-Profile:** Keep multiple profiles or browsers connected simultaneously (e.g. *Chrome Work*, *Chrome Personal*, *Brave*) and switch live with `switch_browser`.
+- **Single-Round-Trip Batching (`browser_batch` + `wait_for`):** Chain predictable multi-step sequences (`navigate` → `wait_for` → `fill_form` → `click` → `screenshot`) in one atomic call with per-step permission checks and stop-on-error semantics.
 - **Visual Control & Instant Takeover:** Subtle breathing viewport aura, smooth animated AI cursor with live action tags, floating **Pause / Stop** capsule (`Alt+Shift+S`), and instant 0ms release via `turn_answer_start`.
-- **23 MCP Tools:** Full multi-window tab visibility & closing, semantic accessibility-tree refs (`ref_1`, `ref_2`, …), natural-language `find`, batch `fill_form`, computer-use actions, JS `handle_dialog`, console/network inspection, responsive `resize_window`, file uploads, and animated GIF recording.
+- **25 MCP Tools:** Full multi-window tab visibility & closing, semantic accessibility-tree refs (`ref_1`, `ref_2`, …), natural-language `find`, batch `fill_form`, computer-use actions, JS `handle_dialog`, console/network inspection, responsive `resize_window`, file uploads, and animated GIF recording.
 - **Minimal Side Panel:** Clean 3-tab Chrome Side Panel (**Activity**, **Tabs**, **Shortcuts**) in Obsidian Dark or Alabaster Light with instant auto-save preferences.
 - **Layered Safety Guardrails:** Four permission modes (`Autonomous`, `Smart`, `Ask first`, `Read only`), hard-blocked `chrome://` & Web Store URLs, custom allowlist/blocklist, anti-race origin verification, and `<untrusted_web_content>` prompt-injection isolation.
 - **Zero External Dependencies:** Pure Node.js (`>= 20`) MCP server + RFC 6455 WebSocket Hub + pure-JS GIF89a encoder + optional Chrome Native Messaging host.
@@ -72,11 +73,12 @@ Then switch **Settings → Advanced → Transport** to **Native Messaging**.
 
 ---
 
-## Included MCP Tools (23)
+## Included MCP Tools (25)
 
 | Category | Tools |
 | :--- | :--- |
 | **Tabs & Profiles** | `tabs_context_mcp`, `tabs_create_mcp`, `tabs_close_mcp`, `switch_tab`, `switch_browser`, `resize_window` |
+| **Batching & Sync** | `browser_batch`, `wait_for` |
 | **Perception** | `read_page`, `find`, `get_page_text` |
 | **Interaction** | `navigate`, `computer` (`screenshot`, `zoom`, clicks, drag, `type`, `key`, `scroll`, `scroll_to`, `wait`), `form_input`, `fill_form`, `handle_dialog`, `upload_image` |
 | **Diagnostics & Demos** | `javascript_tool`, `read_console_messages`, `read_network_requests`, `gif_creator` |

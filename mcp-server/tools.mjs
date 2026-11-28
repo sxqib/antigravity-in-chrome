@@ -1,6 +1,7 @@
 /**
  * Complete MCP tool definitions for Antigravity in Chrome
- * (23 tools covering multi-profile tab management, accessibility tree perception,
+ * (25 tools covering multi-profile tab management, predictive browser_batch
+ * sequences, wait_for synchronization, accessibility tree perception,
  * semantic find, batch form filling, computer-use actions, dialog handling,
  * JS execution, console/network diagnostics, GIF recording, file upload,
  * workflow shortcuts, planning, and clean turn handoff).
@@ -585,6 +586,74 @@ export const BROWSER_TOOLS = [
         },
       },
       required: ['domains', 'approach'],
+    },
+  },
+  {
+    name: 'browser_batch',
+    description:
+      'Execute a sequence of predictable browser tool calls in ONE single round trip to drastically reduce latency. Actions run strictly in order inside Chrome and stop on the first error. Use extensively whenever you can predict 2+ steps ahead (e.g. navigate -> wait_for -> fill_form -> click -> screenshot). Nesting browser_batch inside browser_batch is not allowed.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        actions: {
+          type: 'array',
+          description: 'Ordered list of browser tool calls to run sequentially in one round trip (max 25).',
+          items: {
+            type: 'object',
+            properties: {
+              name: {
+                type: 'string',
+                description:
+                  'Name of the standalone browser tool (e.g. "navigate", "wait_for", "read_page", "find", "form_input", "fill_form", "computer", "handle_dialog", "get_page_text", "javascript_tool").',
+              },
+              input: {
+                type: 'object',
+                description: 'Arguments object matching the standalone schema for that tool.',
+              },
+            },
+            required: ['name', 'input'],
+          },
+        },
+        tabId: {
+          type: 'number',
+          description: 'Optional default tabId applied to batch actions that omit tabId.',
+        },
+        browserId: {
+          type: 'string',
+          description: 'Optional browser/profile ID or label to run the batch against.',
+        },
+      },
+      required: ['actions'],
+    },
+  },
+  {
+    name: 'wait_for',
+    description:
+      'Wait until specific text, a CSS selector, or a URL substring appears on the page (up to timeoutMs). Ideal inside browser_batch after clicks or navigations instead of blind sleeps.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        text: {
+          type: 'string',
+          description: 'Visible text substring to wait for on the page (case-insensitive).',
+        },
+        selector: {
+          type: 'string',
+          description: 'CSS selector to wait until visible in the DOM.',
+        },
+        urlContains: {
+          type: 'string',
+          description: 'Substring to wait for in the tab URL.',
+        },
+        timeoutMs: {
+          type: 'number',
+          description: 'Maximum milliseconds to wait (default 10000, max 30000).',
+        },
+        tabId: {
+          type: 'number',
+          description: 'Target tab ID (defaults to active managed tab).',
+        },
+      },
     },
   },
   {

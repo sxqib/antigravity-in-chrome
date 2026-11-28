@@ -603,6 +603,16 @@ export class BridgeHub {
         prepared.mimeType = inferMimeType(prepared.filename);
       }
     }
+    if (toolName === 'browser_batch' && Array.isArray(prepared.actions)) {
+      prepared.actions = await Promise.all(
+        prepared.actions.map(async (act) => {
+          if (act && act.name === 'upload_image' && act.input) {
+            return { ...act, input: await this._prepareArgs('upload_image', act.input) };
+          }
+          return act;
+        })
+      );
+    }
     return prepared;
   }
 

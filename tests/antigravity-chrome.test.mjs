@@ -250,6 +250,36 @@ test('MCP server + BridgeHub WebSocket + secondary client forwarding roundtrip',
             },
           })
         );
+      } else if (msg.tool === 'browser_batch') {
+        extWs.send(
+          JSON.stringify({
+            type: 'tool_result',
+            id: msg.id,
+            result: {
+              ok: true,
+              completed: 2,
+              total: 2,
+              steps: [
+                {
+                  index: 0,
+                  name: 'read_page',
+                  ok: true,
+                  result: { url: 'https://example.com', text: 'ref_1 [button] "Go"' },
+                },
+                {
+                  index: 1,
+                  name: 'computer',
+                  ok: true,
+                  result: {
+                    tabId: 42,
+                    mimeType: 'image/jpeg',
+                    imageBase64: 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=',
+                  },
+                },
+              ],
+            },
+          })
+        );
       } else {
         extWs.send(
           JSON.stringify({
@@ -280,7 +310,7 @@ test('MCP server + BridgeHub WebSocket + secondary client forwarding roundtrip',
 
   const listResp = await mcp.handleRequest({ jsonrpc: '2.0', id: 2, method: 'tools/list' });
   assert.equal(listResp.result.tools.length, BROWSER_TOOLS.length);
-  assert.equal(listResp.result.tools.length, 23);
+  assert.equal(listResp.result.tools.length, 25);
 
   // read_page should wrap untrusted web content
   const readResp = await mcp.handleRequest({
@@ -318,6 +348,27 @@ test('MCP server + BridgeHub WebSocket + secondary client forwarding roundtrip',
   assert.equal(uploadJson.ok, true);
   assert.equal(uploadJson.mimeType, 'text/plain');
   assert.ok(uploadJson.receivedBase64Length > 0);
+
+  // browser_batch returns both structured step summary (with untrusted content framing) and interleaved image blocks
+  const batchResp = await mcp.handleRequest({
+    jsonrpc: '2.0',
+    id: 6,
+    method: 'tools/call',
+    params: {
+      name: 'browser_batch',
+      arguments: {
+        actions: [
+          { name: 'read_page', input: {} },
+          { name: 'computer', input: { action: 'screenshot' } },
+        ],
+      },
+    },
+  });
+  assert.equal(batchResp.result.isError, false);
+  assert.equal(batchResp.result.content[0].type, 'text');
+  assert.match(batchResp.result.content[0].text, /<untrusted_web_content source=\\"https:\/\/example\.com\\">/);
+  assert.equal(batchResp.result.content[1].type, 'image');
+  assert.equal(batchResp.result.content[1].mimeType, 'image/jpeg');
 
   // Secondary BridgeHub on the same port should auto-join as client and forward tool calls!
   const clientHub = new BridgeHub({ port: hub.port, enablePipe: false });

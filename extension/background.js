@@ -496,6 +496,8 @@ function summarizeArgs(tool, args = {}) {
   if (tool === 'form_input') return `${args.ref} = "${String(args.value ?? '').slice(0, 40)}"`;
   if (tool === 'fill_form') return `${(args.fields || []).length} fields`;
   if (tool === 'handle_dialog') return `${args.action || 'accept'} dialog`;
+  if (tool === 'browser_batch') return `${(args.actions || []).length} steps`;
+  if (tool === 'wait_for') return args.text ? `"${args.text}"` : args.selector || args.urlContains || '';
   if (tool === 'turn_answer_start') return 'Finished turn';
   if (tool === 'computer') {
     if (args.action === 'type') return `type "${String(args.text || '').slice(0, 30)}"`;
@@ -637,6 +639,7 @@ function humanizeToolAction(toolName, args = {}) {
   if (toolName === 'form_input') return `Filling input (${args.ref})`;
   if (toolName === 'fill_form') return `Filling ${(args.fields || []).length} form fields…`;
   if (toolName === 'handle_dialog') return `${args.action === 'dismiss' ? 'Dismissing' : 'Accepting'} dialog…`;
+  if (toolName === 'wait_for') return `Waiting for ${args.text || args.selector || args.urlContains || 'page'}…`;
   if (toolName === 'upload_image') return `Uploading ${args.filename || 'file'}…`;
   if (toolName === 'javascript_tool') return 'Running page script…';
   if (toolName === 'read_console_messages') return 'Inspecting console logs…';
@@ -1130,6 +1133,75 @@ async function executeTool(toolName, args = {}, activityId = null) {
     return { ok: true, released: true };
   }
 
+  if (toolName === 'browser_batch') {
+    const actions = args.actions;
+    if (!Array.isArray(actions) || actions.length === 0) {
+      throw new Error('browser_batch requires a non-empty actions array.');
+    }
+    if (actions.length > 25) {
+      throw new Error('browser_batch supports at most 25 actions per call.');
+    }
+
+    const defaultTabId = typeof args.tabId === 'number' ? args.tabId : undefined;
+    const steps = [];
+    let currentTabId = defaultTabId;
+
+    for (let i = 0; i < actions.length; i++) {
+      await waitIfPaused();
+      const item = actions[i];
+      if (!item || typeof item.name !== 'string') {
+        steps.push({ index: i, name: 'unknown', ok: false, error: 'Each batch action requires { name, input }.' });
+        return {
+          ok: false,
+          completed: i,
+          total: actions.length,
+          stoppedOnError: { index: i, error: 'Invalid action format' },
+          steps,
+        };
+      }
+      if (item.name === 'browser_batch') {
+        steps.push({ index: i, name: 'browser_batch', ok: false, error: 'Nested browser_batch calls are not allowed.' });
+        return {
+          ok: false,
+          completed: i,
+          total: actions.length,
+          stoppedOnError: { index: i, error: 'Nested browser_batch calls are not allowed.' },
+          steps,
+        };
+      }
+
+      const stepInput = { ...(item.input || {}) };
+      if (stepInput.tabId === undefined && currentTabId !== undefined) {
+        stepInput.tabId = currentTabId;
+      }
+
+      try {
+        const res = await executeTool(item.name, stepInput, null);
+        if (res && typeof res.tabId === 'number') {
+          currentTabId = res.tabId;
+        }
+        steps.push({ index: i, name: item.name, ok: true, result: res });
+      } catch (stepErr) {
+        const errMsg = stepErr?.message || String(stepErr);
+        steps.push({ index: i, name: item.name, ok: false, error: errMsg });
+        return {
+          ok: false,
+          completed: i,
+          total: actions.length,
+          stoppedOnError: { index: i, name: item.name, error: errMsg },
+          steps,
+        };
+      }
+    }
+
+    return {
+      ok: true,
+      completed: actions.length,
+      total: actions.length,
+      steps,
+    };
+  }
+
   if (toolName === 'update_plan') {
     currentPlan = {
       domains: args.domains || [],
@@ -1558,6 +1630,36 @@ async function dispatchPageTool(tab, toolName, args) {
         return exported;
       }
       throw new Error(`Unknown gif_creator action: ${args.action}`);
+    }
+
+    case 'wait_for': {
+      const timeoutMs = Math.max(200, Math.min(30000, Number(args.timeoutMs || 10000)));
+      if (!args.text && !args.selector && !args.urlContains) {
+        throw new Error('wait_for requires at least one of: text, selector, or urlContains.');
+      }
+      const deadline = Date.now() + timeoutMs;
+      while (Date.now() < deadline) {
+        await waitIfPaused();
+        try {
+          const liveTab = await chrome.tabs.get(tab.id);
+          if (args.urlContains && !args.text && !args.selector) {
+            if ((liveTab.url || '').toLowerCase().includes(String(args.urlContains).toLowerCase())) {
+              return { ok: true, matched: true, tabId: tab.id, url: liveTab.url, title: liveTab.title };
+            }
+          } else {
+            const check = await sendToContent(tab.id, { type: 'CHECK_WAIT_CONDITION', args });
+            if (check?.matched) {
+              return { ok: true, matched: true, tabId: tab.id, url: check.url, title: check.title };
+            }
+          }
+        } catch {
+          // Page may be mid-navigation; retry cleanly
+        }
+        await new Promise((r) => setTimeout(r, 160));
+      }
+      throw new Error(
+        `Timed out after ${timeoutMs}ms waiting for ${args.text ? `text "${args.text}"` : args.selector || args.urlContains}.`
+      );
     }
 
     case 'computer':

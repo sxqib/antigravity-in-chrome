@@ -8,6 +8,8 @@ These rules apply whenever the `antigravity-in-chrome` plugin is enabled and you
 - **Always finish cleanly with `turn_answer_start`:** Immediately after completing your browser tool calls for a turn — right before writing your text reply — call `turn_answer_start`. This instantaneously clears the glowing viewport frame, animated AI cursor, working pill, and Chrome Debugger attachment.
 
 ## 2. Perception & Interaction Discipline
+- **Batch predictable sequences with `browser_batch`:** Whenever you can predict 2 or more sequential steps ahead (e.g. `navigate` → `wait_for` → `fill_form` → `computer(left_click)` → `computer(screenshot)`), execute them in ONE `browser_batch` call instead of separate turns. Every nested action runs sequentially, enforces individual permission checks, and stops on the first error. Never nest `browser_batch` inside `browser_batch`.
+- **Use `wait_for` over blind sleeps:** After clicks or navigations that update async UI, use `wait_for` (`text`, `selector`, or `urlContains`) instead of guessing fixed delays.
 - **Semantic targeting before coordinates:** Prefer `read_page` (`filter: "interactive"`) or `find` to obtain stable `ref_*` handles, then act with `fill_form`, `form_input`, or `computer` passing `ref`. Reserve raw `[x, y]` coordinates for canvas elements, custom widgets, or drag operations.
 - **Batch multi-field forms:** When filling 2 or more fields on the same page, always use `fill_form` in one call instead of calling `form_input` repeatedly.
 - **Inspect small details accurately:** When text, icons, or dense controls are hard to read in a full screenshot, use `computer(action="zoom", region=[x0, y0, x1, y1])` rather than guessing coordinates.

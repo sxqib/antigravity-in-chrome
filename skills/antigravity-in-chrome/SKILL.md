@@ -1,6 +1,6 @@
 ---
 name: antigravity-in-chrome
-description: Drive the user's real authenticated Chrome, Brave, Edge, or Arc browser profiles via the Antigravity in Chrome extension (23 MCP tools) — multi-profile switching, full tab management, accessibility tree refs, batch form filling, animated cursor computer-use, JS dialog handling, console/network debugging, animated GIF demos, and recorded /shortcuts.
+description: Drive the user's real authenticated Chrome, Brave, Edge, or Arc browser profiles via the Antigravity in Chrome extension (25 MCP tools) — multi-profile switching, predictive browser_batch sequences, wait_for synchronization, full tab management, accessibility tree refs, batch form filling, animated cursor computer-use, JS dialog handling, console/network debugging, animated GIF demos, and recorded /shortcuts.
 ---
 
 # Antigravity in Chrome (`/chrome`) — Core Browser-Use Skill
@@ -18,7 +18,9 @@ Use the `antigravity-in-chrome` MCP server whenever the user asks to inspect, de
 3. **Read & target semantically**:
    - Call `read_page` (`filter: "interactive"` default, or `"all"` for headings/text) or `find` (`query`) to get `ref_1`, `ref_2`, … handles.
    - Call `get_page_text` for clean article/document reading without DOM noise.
-4. **Act cleanly & efficiently**:
+4. **Act cleanly & batch aggressively for speed**:
+   - Use **`browser_batch`** whenever you can predict 2+ sequential steps ahead (e.g., `navigate` → `wait_for` → `fill_form` → `computer(left_click)` → `computer(screenshot)`) to finish multi-step interactions in a **single round trip**.
+   - Use **`wait_for`** (`text`, `selector`, or `urlContains`) inside batches instead of blind delays.
    - Use `fill_form` to fill multiple fields in a single turn; use `form_input` for single-field updates.
    - Use `computer` (`left_click`, `double_click`, `triple_click`, `right_click`, `hover`, `left_click_drag`, `type`, `key`, `scroll`, `scroll_to`, `screenshot`, `zoom`, `wait`) — passing `ref` whenever available so the animated AI cursor glides directly onto the target element.
    - Use `upload_image` with `filePath` (never click OS file-picker buttons).

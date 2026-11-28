@@ -1383,6 +1383,22 @@
             title: document.title,
           };
 
+        case 'CHECK_WAIT_CONDITION': {
+          const { text, selector, urlContains } = msg.args || {};
+          if (urlContains && !window.location.href.toLowerCase().includes(String(urlContains).toLowerCase())) {
+            return { matched: false };
+          }
+          if (selector) {
+            const el = document.querySelector(selector);
+            if (!el || !getVisibleStyleAndRect(el)) return { matched: false };
+          }
+          if (text) {
+            const bodyText = (document.body?.innerText || '').toLowerCase();
+            if (!bodyText.includes(String(text).toLowerCase())) return { matched: false };
+          }
+          return { matched: true, url: window.location.href, title: document.title };
+        }
+
         default:
           return null;
       }

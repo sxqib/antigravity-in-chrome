@@ -38,6 +38,8 @@ const TOOL_LABELS = {
   form_input: 'Filled field',
   fill_form: 'Filled form',
   handle_dialog: 'Handled dialog',
+  browser_batch: 'Ran batch sequence',
+  wait_for: 'Waited for page',
   computer: 'Browser action',
   get_page_text: 'Read text',
   javascript_tool: 'Ran script',

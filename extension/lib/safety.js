@@ -66,6 +66,8 @@ const READ_ONLY_TOOLS = new Set([
   'gif_creator',
   'turn_answer_start',
   'switch_browser',
+  'wait_for',
+  'browser_batch',
 ]);
 
 const READ_ONLY_COMPUTER_ACTIONS = new Set(['screenshot', 'zoom', 'wait', 'scroll', 'scroll_to']);
