@@ -1,6 +1,6 @@
 # Antigravity in Chrome — Browser-Use Chrome Extension & MCP Plugin
 
-[![Release](https://img.shields.io/github/v/release/sxqib/antigravity-in-chrome?style=flat-square&color=d97757)](https://github.com/sxqib/antigravity-in-chrome/releases)
+[![Release](https://img.shields.io/github/v/release/sxqib/antigravity-in-chrome?style=flat-square&color=3186FF)](https://github.com/sxqib/antigravity-in-chrome/releases)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](LICENSE)
 [![Node.js >= 20](https://img.shields.io/badge/node-%3E%3D20-30a46c?style=flat-square)](package.json)
 [![MCP Tools: 23](https://img.shields.io/badge/MCP%20tools-23-181715?style=flat-square)](#included-mcp-tools-23)

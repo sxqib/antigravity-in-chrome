@@ -1,47 +1,63 @@
 /* ==========================================================================
-   Antigravity in Chrome — Minimalist Side Panel
+   Antigravity in Chrome — Antigravity Desktop 2.0 Design System
+   Cool Carbon surfaces (#121317 / #18191D / #212226), crisp pill geometry,
+   Antigravity Blue (#3186FF) focus accents, and Alabaster Light mode.
    ========================================================================== */
 
 :root,
 body[data-scheme="dark"] {
-  --bg: #111110;
-  --surface: #181715;
-  --surface-hover: #21201d;
-  --surface-subtle: #151412;
-  --border: rgba(255, 255, 255, 0.075);
-  --border-strong: rgba(255, 255, 255, 0.14);
-  --text: #f2f1ed;
-  --text-2: #9b9890;
-  --text-3: #68655e;
-  --ok: #30a46c;
-  --warn: #e5a00d;
-  --danger: #e5484d;
-  --accent: #d97757;
-  --accent-soft: rgba(217, 119, 87, 0.13);
-  --accent-ring: rgba(217, 119, 87, 0.42);
-  --radius: 10px;
+  --bg: #121317;
+  --surface: #18191d;
+  --surface-elevated: #212226;
+  --surface-hover: #2f3034;
+  --surface-subtle: #15161a;
+  --border: rgba(230, 234, 240, 0.08);
+  --border-strong: rgba(230, 234, 240, 0.14);
+  --text: #f8f9fc;
+  --text-2: #b2bbc5;
+  --text-3: #6a6a71;
+  --primary-bg: #f8f9fc;
+  --primary-ink: #121317;
+  --ok: #00b95c;
+  --warn: #fbbc04;
+  --danger: #fc413d;
+  --accent: #3186ff;
+  --accent-soft: rgba(49, 134, 255, 0.13);
+  --accent-ring: rgba(49, 134, 255, 0.44);
+  --radius: 12px;
+  --radius-sm: 8px;
 }
 
 body[data-scheme="light"] {
-  --bg: #f8f7f4;
+  --bg: #f8f9fc;
   --surface: #ffffff;
-  --surface-hover: #f2f0eb;
-  --surface-subtle: #efede7;
-  --border: rgba(20, 19, 17, 0.085);
-  --border-strong: rgba(20, 19, 17, 0.16);
-  --text: #181715;
-  --text-2: #625f58;
-  --text-3: #8e8a81;
-  --ok: #25855a;
-  --warn: #b7791f;
-  --danger: #d9383e;
+  --surface-elevated: #eff2f7;
+  --surface-hover: #f0f1f5;
+  --surface-subtle: #eff2f7;
+  --border: rgba(33, 34, 38, 0.08);
+  --border-strong: rgba(33, 34, 38, 0.15);
+  --text: #121317;
+  --text-2: #45474d;
+  --text-3: #6a6a71;
+  --primary-bg: #121317;
+  --primary-ink: #ffffff;
+  --ok: #00994d;
+  --warn: #c78b00;
+  --danger: #d93025;
+  --accent: #3279f9;
+  --accent-soft: rgba(50, 121, 249, 0.10);
+  --accent-ring: rgba(50, 121, 249, 0.36);
 }
 
-body[data-theme="cobalt"],
-body[data-theme="antigravity"] {
-  --accent: #4f7df3;
-  --accent-soft: rgba(79, 125, 243, 0.12);
-  --accent-ring: rgba(79, 125, 243, 0.40);
+body[data-theme="graphite"] {
+  --accent: #8ab4f8;
+  --accent-soft: rgba(138, 180, 248, 0.12);
+  --accent-ring: rgba(138, 180, 248, 0.34);
+}
+body[data-scheme="light"][data-theme="graphite"] {
+  --accent: #2f3034;
+  --accent-soft: rgba(33, 34, 38, 0.08);
+  --accent-ring: rgba(33, 34, 38, 0.28);
 }
 
 * { box-sizing: border-box; }
@@ -52,14 +68,14 @@ html, body {
   height: 100%;
   background: var(--bg);
   color: var(--text);
-  font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", system-ui, sans-serif;
+  font-family: "Google Sans Flex", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
   font-size: 13px;
   line-height: 1.45;
   -webkit-font-smoothing: antialiased;
 }
 
 .mono {
-  font-family: ui-monospace, "SF Mono", Consolas, monospace;
+  font-family: "Google Sans Code", ui-monospace, "SF Mono", Consolas, monospace;
   font-variant-numeric: tabular-nums;
 }
 
@@ -79,6 +95,7 @@ html, body {
   align-items: center;
   justify-content: space-between;
   padding: 12px 14px 10px;
+  background: var(--bg);
 }
 
 .brand {
@@ -89,14 +106,13 @@ html, body {
 }
 
 .brand-mark {
-  width: 24px;
-  height: 24px;
-  border-radius: 6px;
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
   display: grid;
   place-items: center;
-  background: var(--surface);
-  border: 1px solid var(--border-strong);
-  color: var(--text);
+  background: var(--surface-elevated);
+  border: 1px solid var(--border);
   flex-shrink: 0;
 }
 
@@ -110,8 +126,12 @@ html, body {
   display: inline-flex;
   align-items: center;
   gap: 5px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--border);
   font-size: 11px;
-  color: var(--text-3);
+  color: var(--text-2);
   margin-left: 2px;
   white-space: nowrap;
   overflow: hidden;
@@ -137,7 +157,7 @@ html, body {
 .icon-btn {
   width: 28px;
   height: 28px;
-  border-radius: 7px;
+  border-radius: 999px;
   border: none;
   background: transparent;
   color: var(--text-2);
@@ -149,8 +169,8 @@ html, body {
 .icon-btn:hover { background: var(--surface-hover); color: var(--text); }
 
 .stop-pill {
-  height: 24px;
-  padding: 0 10px;
+  height: 26px;
+  padding: 0 11px;
   border-radius: 999px;
   border: none;
   background: var(--danger);
@@ -161,7 +181,7 @@ html, body {
 }
 .stop-pill:hover { filter: brightness(0.94); }
 
-/* 3-Tab Segmented Bar */
+/* 3-Tab Pill Segmented Bar */
 .nav-wrap {
   padding: 0 14px 10px;
   border-bottom: 1px solid var(--border);
@@ -171,9 +191,9 @@ html, body {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 2px;
-  padding: 2px;
-  border-radius: 8px;
-  background: var(--surface-subtle);
+  padding: 3px;
+  border-radius: 999px;
+  background: var(--surface);
   border: 1px solid var(--border);
 }
 
@@ -181,21 +201,21 @@ html, body {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 4px;
+  gap: 5px;
   height: 27px;
   border: none;
-  border-radius: 6px;
+  border-radius: 999px;
   background: transparent;
   color: var(--text-2);
   font-size: 12px;
   font-weight: 500;
   letter-spacing: -0.01em;
   cursor: pointer;
-  transition: background 120ms ease, color 120ms ease;
+  transition: background 130ms ease, color 130ms ease;
 }
 .seg-btn:hover { color: var(--text); }
 .seg-btn.active {
-  background: var(--surface);
+  background: var(--surface-elevated);
   color: var(--text);
   font-weight: 600;
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.14);
@@ -229,7 +249,7 @@ html, body {
   color: var(--text-2);
 }
 
-/* Buttons */
+/* Antigravity Pill Buttons */
 .btn-group { display: flex; align-items: center; gap: 4px; }
 
 .btn-primary, .btn-subtle, .btn-ghost {
@@ -238,24 +258,24 @@ html, body {
   justify-content: center;
   gap: 5px;
   height: 30px;
-  padding: 0 11px;
-  border-radius: 7px;
+  padding: 0 12px;
+  border-radius: 999px;
   font-size: 12px;
   font-weight: 500;
   letter-spacing: -0.01em;
   cursor: pointer;
-  transition: background 120ms ease;
+  transition: background 120ms ease, opacity 120ms ease;
 }
 .btn-primary {
-  background: var(--accent);
+  background: var(--primary-bg);
   border: 1px solid transparent;
-  color: #ffffff;
+  color: var(--primary-ink);
   font-weight: 600;
 }
-.btn-primary:hover { filter: brightness(1.06); }
+.btn-primary:hover { opacity: 0.9; }
 .btn-subtle {
-  background: var(--surface);
-  border: 1px solid var(--border-strong);
+  background: var(--surface-elevated);
+  border: 1px solid var(--border);
   color: var(--text);
 }
 .btn-subtle:hover { background: var(--surface-hover); }
@@ -266,11 +286,11 @@ html, body {
 }
 .btn-ghost:hover { background: var(--surface-hover); color: var(--text); }
 
-.sm { height: 26px; padding: 0 9px; font-size: 11.5px; border-radius: 6px; }
+.sm { height: 26px; padding: 0 10px; font-size: 11.5px; }
 .full { width: 100%; height: 34px; }
 .danger-text { color: var(--danger) !important; }
 
-/* Working Strip */
+/* Working Strip (Antigravity Blue Living Hairline) */
 .working-strip {
   position: relative;
   overflow: hidden;
@@ -284,9 +304,9 @@ html, body {
   left: 0;
   right: 0;
   height: 2px;
-  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  background: linear-gradient(90deg, transparent, #3186ff, #8ab4f8, #3186ff, transparent);
   background-size: 200% 100%;
-  animation: hairlineSlide 1.5s ease-in-out infinite;
+  animation: hairlineSlide 1.4s ease-in-out infinite;
 }
 @keyframes hairlineSlide {
   0% { background-position: 180% 0; }
@@ -296,7 +316,7 @@ html, body {
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 10px 11px;
+  padding: 10px 12px;
 }
 .working-spinner {
   width: 14px;
@@ -320,7 +340,7 @@ html, body {
 
 /* Offline Notice & Approvals */
 .notice {
-  padding: 10px 12px;
+  padding: 11px 12px;
   border-radius: var(--radius);
   background: var(--surface);
   border: 1px solid var(--border);
@@ -341,7 +361,7 @@ html, body {
   font-size: 11px;
   color: var(--accent);
   background: var(--accent-soft);
-  padding: 1px 7px;
+  padding: 1px 8px;
   border-radius: 999px;
 }
 .approval-reason { font-size: 12px; color: var(--text-2); margin-bottom: 10px; }
@@ -351,9 +371,9 @@ html, body {
 .tag-row { display: flex; gap: 4px; flex-wrap: wrap; }
 .tag {
   font-size: 10.5px;
-  padding: 1px 6px;
-  border-radius: 5px;
-  background: var(--surface);
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--surface-elevated);
   border: 1px solid var(--border);
   color: var(--text-2);
 }
@@ -372,7 +392,7 @@ html, body {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 8px 11px;
+  padding: 8px 12px;
   border-radius: var(--radius);
   background: var(--surface);
   border: 1px solid var(--border);
@@ -438,14 +458,14 @@ html, body {
 .tl-thumb {
   width: 100%;
   margin-top: 7px;
-  border-radius: 7px;
+  border-radius: var(--radius-sm);
   border: 1px solid var(--border);
   display: block;
 }
 
 /* Calm Empty State */
 .empty-state {
-  padding: 44px 16px;
+  padding: 46px 16px;
   text-align: center;
 }
 .empty-title { font-size: 13px; font-weight: 600; color: var(--text); margin-bottom: 4px; }
@@ -464,7 +484,7 @@ html, body {
 }
 .search-icon {
   position: absolute;
-  left: 10px;
+  left: 11px;
   top: 50%;
   transform: translateY(-50%);
   color: var(--text-3);
@@ -484,7 +504,7 @@ html, body {
   display: flex;
   align-items: center;
   gap: 9px;
-  padding: 8px 10px;
+  padding: 8px 11px;
   border-bottom: 1px solid var(--border);
   cursor: pointer;
   transition: background 100ms ease;
@@ -495,15 +515,15 @@ html, body {
 .tab-favicon {
   width: 15px;
   height: 15px;
-  border-radius: 3px;
+  border-radius: 4px;
   flex-shrink: 0;
   object-fit: contain;
 }
 .tab-favicon-fallback {
   width: 15px;
   height: 15px;
-  border-radius: 3px;
-  background: var(--surface-subtle);
+  border-radius: 4px;
+  background: var(--surface-elevated);
   display: grid;
   place-items: center;
   font-size: 9px;
@@ -542,7 +562,7 @@ html, body {
   width: 24px;
   height: 24px;
   border: none;
-  border-radius: 5px;
+  border-radius: 999px;
   background: transparent;
   color: var(--text-3);
   display: grid;
@@ -584,7 +604,7 @@ html, body {
 }
 .shortcut-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
 .shortcut-slug {
-  font-family: ui-monospace, Consolas, monospace;
+  font-family: "Google Sans Code", ui-monospace, Consolas, monospace;
   font-size: 12px;
   font-weight: 600;
   color: var(--accent);
@@ -595,7 +615,8 @@ html, body {
 .drawer-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.42);
+  background: rgba(10, 11, 14, 0.52);
+  backdrop-filter: blur(4px);
   z-index: 20;
 }
 
@@ -610,7 +631,7 @@ html, body {
   display: flex;
   flex-direction: column;
   z-index: 21;
-  box-shadow: -10px 0 32px rgba(0, 0, 0, 0.32);
+  box-shadow: -12px 0 36px rgba(0, 0, 0, 0.36);
 }
 
 .drawer-head {
@@ -636,8 +657,8 @@ html, body {
   flex-direction: column;
   gap: 1px;
   text-align: left;
-  padding: 8px 10px;
-  border-radius: 8px;
+  padding: 9px 10px;
+  border-radius: 10px;
   background: var(--surface);
   border: 1px solid var(--border);
   color: var(--text);
@@ -726,9 +747,9 @@ input[type="number"],
 input[type="password"],
 select {
   width: 100%;
-  height: 31px;
-  padding: 0 10px;
-  border-radius: 7px;
+  height: 32px;
+  padding: 0 11px;
+  border-radius: var(--radius-sm);
   border: 1px solid var(--border-strong);
   background: var(--surface);
   color: var(--text);
@@ -738,11 +759,11 @@ select {
 }
 input:focus, select:focus { border-color: var(--accent); }
 
-/* Placed after base input rule so left icon padding never collides */
 .search-field input[type="text"] {
-  padding-left: 30px;
-  padding-right: 10px;
-  height: 30px;
+  padding-left: 32px;
+  padding-right: 12px;
+  height: 31px;
+  border-radius: 999px;
 }
 
 .select-compact { width: auto; min-width: 110px; height: 28px; }
@@ -752,9 +773,9 @@ input:focus, select:focus { border-color: var(--accent); }
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  padding: 2px 7px;
-  border-radius: 6px;
-  background: var(--surface);
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--surface-elevated);
   border: 1px solid var(--border);
   font-size: 11px;
 }

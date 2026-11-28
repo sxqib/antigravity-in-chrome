@@ -25,10 +25,10 @@ const DEFAULT_SETTINGS = {
   wsPort: 17392,
   authToken: '',
   profileName: '', // Custom human label per browser profile (e.g. "Work", "Personal")
-  theme: 'terracotta', // 'terracotta' | 'cobalt'
+  theme: 'antigravity', // 'antigravity' | 'graphite'
   colorScheme: 'dark', // 'dark' | 'light'
   useDebuggerCdp: true,
-  tabGroupColor: 'orange',
+  tabGroupColor: 'blue',
 };
 
 const NATIVE_HOST_NAME = 'com.antigravity.browser_extension';
@@ -309,7 +309,7 @@ function updateActionBadge() {
   } else if (connectionState === 'connected') {
     chrome.action.setBadgeText({ text: 'ON' });
     chrome.action.setBadgeBackgroundColor({
-      color: settings.theme === 'cobalt' ? '#4f7df3' : '#d97757',
+      color: settings.theme === 'graphite' ? '#2f3034' : '#3186ff',
     });
   } else {
     chrome.action.setBadgeText({ text: '' });
@@ -578,7 +578,7 @@ async function addTabToManagedGroup(tabId) {
     groupId = await chrome.tabs.group({ tabIds: [tabId] });
     await chrome.tabGroups.update(groupId, {
       title: 'Antigravity',
-      color: settings.theme === 'cobalt' ? 'blue' : settings.tabGroupColor || 'orange',
+      color: settings.theme === 'graphite' ? 'grey' : settings.tabGroupColor || 'blue',
       collapsed: false,
     });
   }

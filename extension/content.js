@@ -720,20 +720,22 @@
     overlayRoot.innerHTML = `
       <style>
         :host {
-          --ag-accent: #d97757;
-          --ag-accent-soft: rgba(217, 119, 87, 0.24);
-          --ag-accent-bloom: rgba(217, 119, 87, 0.42);
-          --ag-pill-bg: rgba(20, 19, 18, 0.88);
-          --ag-cursor-fill: #d97757;
-          --ag-cursor-tint: rgba(217, 119, 87, 0.16);
+          --ag-accent: #3186ff;
+          --ag-accent-2: #8ab4f8;
+          --ag-accent-soft: rgba(49, 134, 255, 0.22);
+          --ag-accent-bloom: rgba(49, 134, 255, 0.38);
+          --ag-pill-bg: rgba(18, 19, 23, 0.90);
+          --ag-cursor-fill: #3186ff;
+          --ag-cursor-tint: rgba(49, 134, 255, 0.15);
         }
-        :host([data-theme="cobalt"]), :host([data-theme="antigravity"]) {
-          --ag-accent: #4f7df3;
-          --ag-accent-soft: rgba(79, 125, 243, 0.22);
-          --ag-accent-bloom: rgba(79, 125, 243, 0.38);
-          --ag-pill-bg: rgba(17, 18, 21, 0.88);
-          --ag-cursor-fill: #4f7df3;
-          --ag-cursor-tint: rgba(79, 125, 243, 0.15);
+        :host([data-theme="graphite"]) {
+          --ag-accent: #8ab4f8;
+          --ag-accent-2: #e6eaf0;
+          --ag-accent-soft: rgba(138, 180, 248, 0.20);
+          --ag-accent-bloom: rgba(138, 180, 248, 0.34);
+          --ag-pill-bg: rgba(18, 19, 23, 0.92);
+          --ag-cursor-fill: #212226;
+          --ag-cursor-tint: rgba(230, 234, 240, 0.12);
         }
 
         /* Ambient Viewport Aura */
@@ -944,10 +946,10 @@
         }
         .ag-btn-pause:hover { background: rgba(255, 255, 255, 0.16); }
         .ag-btn-stop {
-          background: #e5484d;
+          background: #fc413d;
           color: #ffffff;
         }
-        .ag-btn-stop:hover { background: #dc3b40; }
+        .ag-btn-stop:hover { background: #e33531; }
 
         /* Clean Restrained Click Ripple */
         .ag-ripple {
@@ -1291,7 +1293,7 @@
         busy: true,
         title: 'Recording workflow…',
         subtitle: 'Perform your clicks & inputs normally',
-        theme: 'terracotta',
+        theme: 'antigravity',
         showCursor: false,
       });
     } else {

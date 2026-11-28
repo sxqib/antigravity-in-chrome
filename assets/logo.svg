@@ -1,6 +1,32 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
-  <rect x="12" y="12" width="104" height="104" rx="24" fill="#181715"/>
-  <rect x="12.75" y="12.75" width="102.5" height="102.5" rx="23.25" fill="none" stroke="#ffffff" stroke-opacity="0.12" stroke-width="1.5"/>
-  <path d="M64 30 L94 94 H81.5 L64 56.5 L46.5 94 H34 L64 30 Z" fill="#f3f2ee"/>
-  <circle cx="64" cy="87" r="7" fill="#d97757"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" fill="none">
+  <defs>
+    <linearGradient id="agSurface" x1="12" y1="12" x2="116" y2="116" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1E2028"/>
+      <stop offset="100%" stop-color="#121317"/>
+    </linearGradient>
+    <linearGradient id="agArch" x1="28" y1="98" x2="100" y2="30" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1A73E8"/>
+      <stop offset="48%" stop-color="#3186FF"/>
+      <stop offset="82%" stop-color="#5EA2FF"/>
+      <stop offset="100%" stop-color="#8AB4F8"/>
+    </linearGradient>
+    <radialGradient id="agPrism" cx="0.28" cy="0.34" r="0.65">
+      <stop offset="0%" stop-color="#00B95C" stop-opacity="0.45"/>
+      <stop offset="55%" stop-color="#3186FF" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="agWarm" cx="0.78" cy="0.28" r="0.58">
+      <stop offset="0%" stop-color="#FBBC04" stop-opacity="0.38"/>
+      <stop offset="60%" stop-color="#FC413D" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="agArchClip">
+      <path d="M92.5 94.8C97.1 98.2 103.8 95.9 97.6 89.7C79.1 71.7 83.0 28.0 64.0 28.0C45.0 28.0 48.9 71.7 30.4 89.7C23.8 96.3 30.9 98.2 35.5 94.8C52.4 83.2 51.3 64.2 64.0 64.2C76.7 64.2 75.6 83.2 92.5 94.8Z"/>
+    </clipPath>
+  </defs>
+  <rect x="10" y="10" width="108" height="108" rx="26" fill="url(#agSurface)"/>
+  <rect x="10.75" y="10.75" width="106.5" height="106.5" rx="25.25" stroke="#E6EAF0" stroke-opacity="0.14" stroke-width="1.5"/>
+  <path d="M92.5 94.8C97.1 98.2 103.8 95.9 97.6 89.7C79.1 71.7 83.0 28.0 64.0 28.0C45.0 28.0 48.9 71.7 30.4 89.7C23.8 96.3 30.9 98.2 35.5 94.8C52.4 83.2 51.3 64.2 64.0 64.2C76.7 64.2 75.6 83.2 92.5 94.8Z" fill="url(#agArch)"/>
+  <g clip-path="url(#agArchClip)">
+    <rect x="20" y="20" width="88" height="84" fill="url(#agPrism)"/>
+    <rect x="20" y="20" width="88" height="84" fill="url(#agWarm)"/>
+  </g>
 </svg>

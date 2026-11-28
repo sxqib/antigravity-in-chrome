@@ -92,7 +92,7 @@ function render(state) {
   currentState = state;
   const s = state.settings || {};
 
-  document.body.dataset.theme = s.theme === 'cobalt' || s.theme === 'antigravity' ? 'cobalt' : 'terracotta';
+  document.body.dataset.theme = s.theme === 'graphite' ? 'graphite' : 'antigravity';
   document.body.dataset.scheme = s.colorScheme || 'dark';
 
   // Connection Header
@@ -430,7 +430,7 @@ function renderSettings(s) {
     card.classList.toggle('active', card.dataset.mode === s.permissionMode);
   });
   $('selectScheme').value = s.colorScheme || 'dark';
-  $('selectTheme').value = s.theme === 'cobalt' || s.theme === 'antigravity' ? 'cobalt' : 'terracotta';
+  $('selectTheme').value = s.theme === 'graphite' ? 'graphite' : 'antigravity';
   $('selectTransport').value = s.transport || 'websocket';
   $('chkSensitive').checked = s.protectSensitiveDomains !== false;
   $('chkUseCdp').checked = s.useDebuggerCdp !== false;
