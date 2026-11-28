@@ -305,13 +305,9 @@ function broadcastState(immediate = false) {
 function updateActionBadge() {
   if (pendingApprovals.size > 0) {
     chrome.action.setBadgeText({ text: '!' });
-    chrome.action.setBadgeBackgroundColor({ color: '#f59e0b' });
-  } else if (connectionState === 'connected') {
-    chrome.action.setBadgeText({ text: 'ON' });
-    chrome.action.setBadgeBackgroundColor({
-      color: settings.theme === 'graphite' ? '#2f3034' : '#3186ff',
-    });
+    chrome.action.setBadgeBackgroundColor({ color: '#fbbc04' });
   } else {
+    // Keep the toolbar icon clean and unobstructed during normal use
     chrome.action.setBadgeText({ text: '' });
   }
 }
