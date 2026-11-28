@@ -18,7 +18,7 @@
 - **Single-Round-Trip Batching (`browser_batch` + `wait_for`):** Chain predictable multi-step sequences (`navigate` → `wait_for` → `fill_form` → `click` → `screenshot`) in one atomic call with per-step permission checks and stop-on-error semantics.
 - **Visual Control & Instant Takeover:** Subtle breathing viewport aura, smooth animated AI cursor with live action tags, floating **Pause / Stop** capsule (`Alt+Shift+S`), and instant 0ms release via `turn_answer_start`.
 - **25 MCP Tools:** Full multi-window tab visibility & closing, semantic accessibility-tree refs (`ref_1`, `ref_2`, …), natural-language `find`, batch `fill_form`, computer-use actions, JS `handle_dialog`, console/network inspection, responsive `resize_window`, file uploads, and animated GIF recording.
-- **Minimal Side Panel:** Clean 3-tab Chrome Side Panel (**Activity**, **Tabs**, **Shortcuts**) in Obsidian Dark or Alabaster Light with instant auto-save preferences.
+- **Minimal Side Panel:** Clean 2-tab Chrome Side Panel (**Activity**, **Shortcuts**) styled after Antigravity Desktop 2.0 in Dark or Light mode with instant auto-save preferences.
 - **Layered Safety Guardrails:** Four permission modes (`Autonomous`, `Smart`, `Ask first`, `Read only`), hard-blocked `chrome://` & Web Store URLs, custom allowlist/blocklist, anti-race origin verification, and `<untrusted_web_content>` prompt-injection isolation.
 - **Zero External Dependencies:** Pure Node.js (`>= 20`) MCP server + RFC 6455 WebSocket Hub + pure-JS GIF89a encoder + optional Chrome Native Messaging host.
 

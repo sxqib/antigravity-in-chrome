@@ -3,7 +3,6 @@
  */
 
 let currentState = null;
-let tabSearchQuery = '';
 
 function $(id) {
   return document.getElementById(id);
@@ -15,15 +14,6 @@ function escapeHtml(str) {
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;');
-}
-
-function getHostname(url) {
-  try {
-    const u = new URL(url);
-    return u.hostname || u.protocol.replace(':', '');
-  } catch {
-    return url || '';
-  }
 }
 
 const TOOL_LABELS = {
@@ -130,14 +120,15 @@ function render(state) {
     $('workingCard').classList.add('hidden');
   }
 
-  const allTabs = state.allTabs || [];
-  $('tabCountBadge').textContent = String(allTabs.length);
+  // Compact Managed Group strip (visible only when Antigravity group has tabs)
+  const managedCount = (state.managedTabs || []).length;
+  $('groupStrip').classList.toggle('hidden', managedCount === 0);
+  $('groupTabCount').textContent = `${managedCount} ${managedCount === 1 ? 'tab' : 'tabs'}`;
 
   renderApprovals(state.pendingApprovals || []);
   renderPlan(state.currentPlan);
   renderGifBar(state.gifState || {});
   renderActivity(state.activityLog || []);
-  renderTabsView(allTabs);
   renderWorkflows(state.workflowRecorder || {}, state.savedShortcuts || []);
   renderSettings(s);
 }
@@ -239,88 +230,6 @@ function renderActivity(items) {
       `;
     })
     .join('');
-}
-
-function renderTabRow(t) {
-  const host = getHostname(t.url);
-  const initial = (t.title || host || '?').trim().charAt(0).toUpperCase();
-  const faviconHtml =
-    t.favIconUrl && !t.favIconUrl.startsWith('chrome://')
-      ? `<img class="tab-favicon" src="${escapeHtml(t.favIconUrl)}" alt="" />`
-      : `<span class="tab-favicon-fallback">${escapeHtml(initial)}</span>`;
-
-  const groupIcon = t.inManagedGroup
-    ? `<svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5l3 3 6-6.5"/></svg>`
-    : `<svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M8 3.5v9M3.5 8h9"/></svg>`;
-
-  return `
-    <div class="tab-row" data-tab-id="${t.tabId}">
-      ${faviconHtml}
-      <div class="tab-info">
-        <div class="tab-title-line">
-          ${t.active ? '<span class="tab-active-dot"></span>' : ''}
-          <span class="tab-title">${escapeHtml(t.title)}</span>
-        </div>
-        <div class="tab-host">${escapeHtml(host)}</div>
-      </div>
-      <div class="tab-row-actions">
-        <button class="tab-mini-btn ${t.inManagedGroup ? 'in-group' : ''}" data-toggle-group="${t.tabId}" title="${
-          t.inManagedGroup ? 'Remove from group' : 'Add to Antigravity group'
-        }">${groupIcon}</button>
-        <button class="tab-mini-btn close-btn" data-close-tab="${t.tabId}" title="Close tab">
-          <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4.5 4.5l7 7M11.5 4.5l-7 7"/></svg>
-        </button>
-      </div>
-    </div>
-  `;
-}
-
-function bindTabRowEvents(container) {
-  container.querySelectorAll('.tab-row').forEach((row) => {
-    row.addEventListener('click', (e) => {
-      if (e.target.closest('button')) return;
-      send({ type: 'FOCUS_TAB', tabId: Number(row.dataset.tabId) });
-    });
-  });
-
-  container.querySelectorAll('[data-toggle-group]').forEach((btn) => {
-    btn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      send({ type: 'TOGGLE_TAB_IN_GROUP', tabId: Number(btn.dataset.toggleGroup) });
-    });
-  });
-
-  container.querySelectorAll('[data-close-tab]').forEach((btn) => {
-    btn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      send({ type: 'CLOSE_TAB', tabId: Number(btn.dataset.closeTab) });
-    });
-  });
-}
-
-function renderTabsView(allTabs) {
-  const q = tabSearchQuery.trim().toLowerCase();
-  const filterFn = (t) =>
-    !q ||
-    (t.title || '').toLowerCase().includes(q) ||
-    (t.url || '').toLowerCase().includes(q);
-
-  const managed = allTabs.filter((t) => t.inManagedGroup).filter(filterFn);
-  $('managedGroupSection').classList.toggle('hidden', managed.length === 0);
-  if (managed.length > 0) {
-    const managedEl = $('managedTabsList');
-    managedEl.innerHTML = managed.map(renderTabRow).join('');
-    bindTabRowEvents(managedEl);
-  }
-
-  const filtered = allTabs.filter(filterFn);
-  const allEl = $('allTabsList');
-  if (filtered.length === 0) {
-    allEl.innerHTML = '<div class="tab-empty">No matching tabs</div>';
-  } else {
-    allEl.innerHTML = filtered.map(renderTabRow).join('');
-    bindTabRowEvents(allEl);
-  }
 }
 
 function renderWorkflows(rec, shortcuts) {
@@ -455,12 +364,6 @@ $('btnPreviewCursor').addEventListener('click', () => {
   send({ type: 'PREVIEW_CURSOR_DEMO' });
 });
 
-$('inputTabSearch').addEventListener('input', (e) => {
-  tabSearchQuery = e.target.value;
-  if (currentState) renderTabsView(currentState.allTabs || []);
-});
-
-$('btnNewTab').addEventListener('click', () => send({ type: 'CREATE_MANAGED_TAB' }));
 $('btnCloseGroup').addEventListener('click', () => send({ type: 'CLOSE_MANAGED_GROUP' }));
 $('btnClearActivity').addEventListener('click', () => send({ type: 'CLEAR_ACTIVITY' }));
 

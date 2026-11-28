@@ -225,7 +225,7 @@ async function getAllOpenTabs() {
 }
 
 async function getSnapshotState() {
-  const [managedTabs, allTabs] = await Promise.all([getManagedTabs(), getAllOpenTabs()]);
+  const managedTabs = await getManagedTabs();
   return {
     instanceId,
     browserBrand: BROWSER_BRAND,
@@ -243,7 +243,6 @@ async function getSnapshotState() {
     currentPlan,
     managedGroupId,
     managedTabs,
-    allTabs,
     activityLog: activityLog.slice(0, 60),
     pendingApprovals: Array.from(pendingApprovals.values()).map((p) => p.request),
     gifState: {

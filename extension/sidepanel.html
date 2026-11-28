@@ -41,11 +41,10 @@
       </div>
     </header>
 
-    <!-- 3-Tab Navigation -->
+    <!-- 2-Tab Navigation -->
     <div class="nav-wrap">
       <nav class="segmented" role="tablist">
         <button class="seg-btn active" data-tab="activity">Activity</button>
-        <button class="seg-btn" data-tab="tabs">Tabs <span id="tabCountBadge" class="seg-count">0</span></button>
         <button class="seg-btn" data-tab="workflows">Shortcuts</button>
       </nav>
     </div>
@@ -90,6 +89,15 @@
           <ol id="planSteps" class="plan-list"></ol>
         </div>
 
+        <!-- Compact Managed Group Strip (visible only when group has tabs) -->
+        <div id="groupStrip" class="group-strip hidden">
+          <span class="group-label">
+            <span class="group-dot"></span>
+            Antigravity group · <span id="groupTabCount" class="mono">0</span>
+          </span>
+          <button id="btnCloseGroup" class="btn-ghost sm danger-text">Close</button>
+        </div>
+
         <!-- GIF Capture Bar (visible only while recording / has frames) -->
         <div id="gifBar" class="gif-strip hidden">
           <div class="gif-left">
@@ -109,36 +117,6 @@
             <button id="btnClearActivity" class="btn-ghost sm">Clear</button>
           </div>
           <div id="activityFeed" class="timeline"></div>
-        </div>
-      </section>
-
-      <!-- TABS -->
-      <section id="tab-tabs" class="panel">
-        <div class="tabs-toolbar">
-          <div class="search-field">
-            <svg class="search-icon" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
-              <circle cx="7" cy="7" r="4.5"/>
-              <path d="M10.5 10.5L14 14"/>
-            </svg>
-            <input id="inputTabSearch" type="text" placeholder="Search tabs…" autocomplete="off" />
-          </div>
-          <button id="btnNewTab" class="btn-subtle sm" title="New tab">
-            <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M8 3.5v9M3.5 8h9"/></svg>
-          </button>
-        </div>
-
-        <!-- Managed Group (shown only when it has tabs) -->
-        <div id="managedGroupSection" class="section-block hidden">
-          <div class="section-head">
-            <span class="section-label">Antigravity group</span>
-            <button id="btnCloseGroup" class="btn-ghost sm danger-text">Close group</button>
-          </div>
-          <div id="managedTabsList" class="tab-rows"></div>
-        </div>
-
-        <!-- All Open Tabs -->
-        <div class="section-block">
-          <div id="allTabsList" class="tab-rows"></div>
         </div>
       </section>
 
