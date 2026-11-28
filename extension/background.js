@@ -718,10 +718,12 @@ function markTabThinking(tabId) {
     })
     .catch(() => {});
 
+  // Keep the working highlight steady while the model thinks between iterations.
+  // Normal turns end instantaneously via `turn_answer_start`; 45s is only a crash/orphan fallback.
   if (workingSession.idleTimer) clearTimeout(workingSession.idleTimer);
   workingSession.idleTimer = setTimeout(() => {
     clearWorkingSession();
-  }, 5000);
+  }, 45000);
 }
 
 async function detachDebuggerSafe(tabId) {
