@@ -1,23 +1,44 @@
-# Antigravity in Chrome — Browser-Use Chrome Extension & MCP Plugin
+<div align="center">
 
-[![Release](https://img.shields.io/github/v/release/sxqib/antigravity-in-chrome?style=flat-square&color=3186FF)](https://github.com/sxqib/antigravity-in-chrome/releases)
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](LICENSE)
-[![Node.js >= 20](https://img.shields.io/badge/node-%3E%3D20-30a46c?style=flat-square)](package.json)
-[![MCP Tools: 25](https://img.shields.io/badge/MCP%20tools-25-181715?style=flat-square)](#included-mcp-tools-25)
+<img src="assets/logo.svg" alt="Antigravity in Chrome logo" width="88" height="88" />
 
-**Use Google Antigravity directly in your real Chrome, Brave, Edge, or Arc browser.**
+# Antigravity in Chrome
 
-**Antigravity in Chrome** is a zero-dependency **Antigravity Chrome extension**, multi-profile WebSocket/Native-Messaging bridge, and **25-tool MCP server plugin** for real-browser AI automation (**Antigravity browser use**). Drive your already-logged-in browser tabs with predictive `browser_batch` execution, an animated on-page AI cursor, accessibility-tree element refs, batch form filling, live console/network debugging, workflow `/shortcuts`, animated GIF89a demos, and granular safety guardrails — without launching a separate headless browser or `--remote-debugging-port`.
+**Browser-Use Chrome Extension & 25-Tool MCP Plugin for Google Antigravity**
+
+Use Google Antigravity directly inside your real **Chrome, Brave, Edge, or Arc** browser — with an animated AI cursor, automatic tab grouping, single-round-trip `browser_batch`, multi-profile switching, workflow `/shortcuts`, and animated GIF89a demos.
+
+<p>
+  <a href="https://github.com/sxqib/antigravity-in-chrome/releases"><img src="https://img.shields.io/github/v/release/sxqib/antigravity-in-chrome?style=flat-square&color=3186FF" alt="Release" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-18191D?style=flat-square" alt="MIT License" /></a>
+  <img src="https://img.shields.io/badge/node-%3E%3D20-00B95C?style=flat-square" alt="Node.js >= 20" />
+  <a href="#included-mcp-tools-25"><img src="https://img.shields.io/badge/MCP%20tools-25-3186FF?style=flat-square" alt="25 MCP Tools" /></a>
+  <img src="https://img.shields.io/badge/dependencies-zero-212226?style=flat-square" alt="Zero Dependencies" />
+</p>
+
+<p>
+  <a href="#installation-60-seconds">Install</a> ·
+  <a href="#highlights">Features</a> ·
+  <a href="#architecture">Architecture</a> ·
+  <a href="#included-mcp-tools-25">25 Tools</a> ·
+  <a href="#faq">FAQ</a>
+</p>
+
+<br />
+
+<img src="assets/banner.svg" alt="Antigravity in Chrome preview showing the active Antigravity Blue viewport aura, animated AI cursor, floating Pause/Stop capsule, and 2-tab Side Panel" width="100%" />
+
+</div>
 
 ---
 
 ## Highlights
 
-- **Real Browser Sessions:** Runs directly inside your active Chrome, Brave, Microsoft Edge, Arc, Vivaldi, or Opera profiles — preserving your existing logins, cookies, and open tabs.
+- **Real Browser Sessions:** Runs directly inside your active Chrome, Brave, Microsoft Edge, Arc, Vivaldi, or Opera profiles — preserving your existing logins, cookies, and open tabs without launching a headless browser or `--remote-debugging-port`.
+- **Automatic Tab Grouping:** Automatically organizes controlled tabs (and child links opened from them) into a clean blue **Antigravity** Chrome Tab Group with one-click cleanup.
 - **Multi-Browser & Multi-Profile:** Keep multiple profiles or browsers connected simultaneously (e.g. *Chrome Work*, *Chrome Personal*, *Brave*) and switch live with `switch_browser`.
 - **Single-Round-Trip Batching (`browser_batch` + `wait_for`):** Chain predictable multi-step sequences (`navigate` → `wait_for` → `fill_form` → `click` → `screenshot`) in one atomic call with per-step permission checks and stop-on-error semantics.
-- **Visual Control & Instant Takeover:** Subtle breathing viewport aura, smooth animated AI cursor with live action tags, floating **Pause / Stop** capsule (`Alt+Shift+S`), and instant 0ms release via `turn_answer_start`.
-- **25 MCP Tools:** Full multi-window tab visibility & closing, semantic accessibility-tree refs (`ref_1`, `ref_2`, …), natural-language `find`, batch `fill_form`, computer-use actions, JS `handle_dialog`, console/network inspection, responsive `resize_window`, file uploads, and animated GIF recording.
+- **Visual Control & Instant Takeover:** Subtle breathing Antigravity Blue viewport aura, smooth animated AI cursor with live action tags, floating **Pause / Stop** capsule (`Alt+Shift+S`), and instant 0ms release via `turn_answer_start`.
 - **Minimal Side Panel:** Clean 2-tab Chrome Side Panel (**Activity**, **Shortcuts**) styled after Antigravity Desktop 2.0 in Dark or Light mode with instant auto-save preferences.
 - **Layered Safety Guardrails:** Four permission modes (`Autonomous`, `Smart`, `Ask first`, `Read only`), hard-blocked `chrome://` & Web Store URLs, custom allowlist/blocklist, anti-race origin verification, and `<untrusted_web_content>` prompt-injection isolation.
 - **Zero External Dependencies:** Pure Node.js (`>= 20`) MCP server + RFC 6455 WebSocket Hub + pure-JS GIF89a encoder + optional Chrome Native Messaging host.
@@ -64,9 +85,22 @@ Then switch **Settings → Advanced → Transport** to **Native Messaging**.
 
 ---
 
+## Architecture
+
+```mermaid
+flowchart LR
+    AGY["Google Antigravity"] <-->|"MCP (stdio JSON-RPC 2.0)"| MCP["Local MCP Server"]
+    MCP <-->|"WebSocket Hub / Native Pipe"| HUB["Multi-Profile Bridge Hub"]
+    HUB <-->|"ws://127.0.0.1:17392"| B1["Chrome · Work"]
+    HUB <-->|"ws://127.0.0.1:17392"| B2["Chrome · Personal"]
+    HUB <-->|"ws://127.0.0.1:17392"| B3["Brave / Edge / Arc"]
+```
+
+---
+
 ## Popular Use Cases
 
-- **Web App QA & Localhost Debugging:** Ask Antigravity to test your `localhost:3000` app, fill forms, test mobile/tablet/desktop viewports, inspect console errors and failed API calls, and export an animated GIF bug repro.
+- **Web App QA & Localhost Debugging:** Ask Antigravity to test your `localhost:3000` app, fill forms, check mobile/tablet/desktop viewports, inspect console errors and failed API calls, and export an animated GIF bug repro.
 - **Multi-Tab Research & Tab Cleanup:** Ask *"list all my open Chrome tabs, summarize the docs tabs, and close the duplicates."*
 - **Logged-In Web Workflows:** Automate repetitive routines inside authenticated dashboards, CRMs, or internal tools without re-logging into a headless browser.
 - **Reusable `/shortcuts`:** Click **Record** in the Side Panel, demonstrate a workflow once, save it as `/my-workflow`, and run it anytime from Antigravity.
@@ -108,7 +142,9 @@ Internal browser pages (`chrome://`, Chrome Web Store) and your custom blocklist
 antigravity-in-chrome/
 ├── plugin.json             # Antigravity plugin manifest
 ├── mcp_config.json         # Portable stdio MCP server config (${PLUGIN_ROOT})
-├── assets/logo.svg         # Plugin vector mark
+├── assets/
+│   ├── logo.svg            # Plugin vector mark
+│   └── banner.svg          # README visual showcase
 ├── rules/AGENTS.md         # Always-on browser-use operating rules
 ├── skills/                 # Bundled Antigravity skills (core, QA, workflows)
 ├── extension/              # Manifest V3 Chrome extension + Side Panel + GIF89a encoder
